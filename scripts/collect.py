@@ -1,13 +1,32 @@
 import json, re, urllib.request, urllib.parse, datetime as dt
 from pathlib import Path
+import time, urllib.error
+from email.utils import parsedate_to_datetime
+p=Path('data/latest.json')
+try: previous=json.loads(p.read_text())
+except Exception: previous={}
+
 API='https://charts.ecmwf.int/opencharts-api/v1/products/extended-anomaly-'
 UTC=dt.timezone.utc
 def request(key, **params):
     params['projection']='opencharts_eastern_asia'
     if key=='uv': params['layer_name']='mofc_850_uv_anomaly'
     url=API+key+'/?'+urllib.parse.urlencode(params)
-    with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'ClimatePredictionLab/1.0','Accept':'application/json'}),timeout=40) as f:
-        d=json.load(f)['data']
+    for attempt in range(3):
+        time.sleep(12)
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'ClimatePredictionLab/1.0','Accept':'application/json'}),timeout=40) as f:
+                d=json.load(f)['data']
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code!=429 or attempt==2: raise
+            retry=exc.headers.get('Retry-After','')
+            try: delay=float(retry)
+            except ValueError:
+                try: delay=(parsedate_to_datetime(retry)-dt.datetime.now(UTC)).total_seconds()
+                except Exception: delay=0
+            if delay>600: raise
+            time.sleep(max(delay,60*(attempt+1)))
     desc=d['attributes']['description']
     m=re.search(r'Base time: (\w{3} \d{1,2} \w{3} \d{4}).*?Valid time: (\w{3} \d{1,2} \w{3} \d{4}) - (\w{3} \d{1,2} \w{3} \d{4})',desc)
     if not m or 'Eastern Asia' not in desc: raise ValueError(desc)
@@ -26,6 +45,10 @@ try:
         for w in range(6):
             start=monday+dt.timedelta(weeks=w)
             end=start+dt.timedelta(days=7)
+            old=(previous.get('items',{}).get(key,[])+[{}]*6)[w] if previous.get('base')==base.isoformat() else {}
+            if old.get('url'):
+                out['items'][key].append(old)
+                continue
             try:
                 b,s,e,url=request(key,base_time=iso(base),valid_time=iso(end))
                 if (b,s,e)!=(base,start,end): raise ValueError('Returned period differs: '+str((b,s,e)))
@@ -35,7 +58,10 @@ try:
                 out['items'][key].append({'error':str(exc)})
                 print(key,w,'FAILED',exc,flush=True)
 except Exception as exc:
-    out['message']='최신 초기장 확인 실패: '+str(exc)
+    if previous.get('base'):
+        out['base']=previous['base']
+        out['items']=previous.get('items',{})
+    out['message']='최신 초기장 확인 실패 (기존 자료 유지): '+str(exc)
     print(out['message'])
 count=sum(bool(a.get('url')) for rows in out['items'].values() for a in rows)
 out['message']=out.get('message',f'자료 수집 {count}/30 · 주차 기준: 초기장 포함 월요일부터 (응답 기간 검증)')
