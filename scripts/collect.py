@@ -28,7 +28,7 @@ def request(key, **params):
             if delay>600: raise
             time.sleep(max(delay,60*(attempt+1)))
     desc=d['attributes']['description']
-    m=re.search(r'Base time: (\w{3} \d{1,2} \w{3} \d{4}).*?Valid time: (\w{3} \d{1,2} \w{3} \d{4}) - (\w{3} \d{1,2} \w{3} \d{4})',desc)
+    m=re.search(r'Base time: (\w{3} \d{1,2} \w{3} \d{4}).*?Valid time: (\w{3} \d{1,2} \w{3} \d{4})(?:\s+\d{2}(?::\d{2})?\s+UTC)?\s+-\s+(\w{3} \d{1,2} \w{3} \d{4})',desc)
     if not m or 'Eastern Asia' not in desc: raise ValueError(desc)
     b,s,e=[dt.datetime.strptime(x,'%a %d %b %Y').date() for x in m.groups()]
     image=d['link']['href']
