@@ -1,0 +1,126 @@
+{
+  "updated": "2026-12-10T11:50:30.872256+00:00",
+  "items": {
+    "2t": [
+      {
+        "error": "HTTP Error 404: Not Found"
+      },
+      {
+        "url": "https://charts.ecmwf.int/content/20261209212004-57f9316d894918588f5a53c7c19ede5b1333fa1a.png",
+        "period": "2026.12.14 ~ 12.21"
+      },
+      {
+        "url": "https://charts.ecmwf.int/content/20261209212011-5b52f9f76d78c03204e509dfdae82ba461dd3ffd.png",
+        "period": "2026.12.21 ~ 12.28"
+      },
+      {
+        "url": "https://charts.ecmwf.int/content/20261209212018-23d0dcff99b7c98ad726b3f5a6097b5948562dab.png",
+        "period": "2026.12.28 ~ 01.04"
+      },
+      {
+        "url": "https://charts.ecmwf.int/content/20261209212027-24a6eb8ad4f08dacf004f48ae37f918c3eca2a25.png",
+        "period": "2027.01.04 ~ 01.11"
+      },
+      {
+        "url": "https://charts.ecmwf.int/content/20261209212033-4453416f5b0a3c1a7cef2aa3e3953b92d50c4052.png",
+        "period": "2027.01.11 ~ 01.18"
+      }
+    ],
+    "tp": [
+      {
+        "error": "HTTP Error 404: Not Found"
+      },
+      {
+        "url": "https://charts.ecmwf.int/content/20261209212242-1dcb0db5aac8798a5acf1f36467719cee1a24bf2.png",
+        "period": "2026.12.14 ~ 12.21"
+      },
+      {
+        "url": "https://charts.ecmwf.int/content/20261209212248-8ce84ecf92a7aefbf01057eb0f26a078f9857fb1.png",
+        "period": "2026.12.21 ~ 12.28"
+      },
+      {
+        "url": "https://charts.ecmwf.int/content/20261209212254-e8f64ced841b77c4f8022ff1b549f7d85334ed21.png",
+        "period": "2026.12.28 ~ 01.04"
+      },
+      {
+        "url": "https://charts.ecmwf.int/content/20261209212301-34ae80f1e28c93f2e9db5d8e988a127b61c4fbce.png",
+        "period": "2027.01.04 ~ 01.11"
+      },
+      {
+        "url": "https://charts.ecmwf.int/content/20261209212308-36c7cad7590ed8c3974d846897ede08ecd35b7e2.png",
+        "period": "2027.01.11 ~ 01.18"
+      }
+    ],
+    "z500": [
+      {
+        "error": "HTTP Error 404: Not Found"
+      },
+      {
+        "url": "https://charts.ecmwf.int/content/20261209212519-e0ea72ceccf265dd5ef98f516d3b924a29a6cd5d.png",
+        "period": "2026.12.14 ~ 12.21"
+      },
+      {
+        "url": "https://charts.ecmwf.int/content/20261209212525-1cede70a35dd7c050038609570e4bdab32ff7654.png",
+        "period": "2026.12.21 ~ 12.28"
+      },
+      {
+        "url": "https://charts.ecmwf.int/content/20261209212533-734e5fbad205bf65ad1f692cd32d9bf133124218.png",
+        "period": "2026.12.28 ~ 01.04"
+      },
+      {
+        "url": "https://charts.ecmwf.int/content/20261209212541-ac77055cc67c5b55d336e2b16ee267ba1d3a1200.png",
+        "period": "2027.01.04 ~ 01.11"
+      },
+      {
+        "url": "https://charts.ecmwf.int/content/20261209212549-b2952856fa136acd112d1cc621473ab19b5c83cc.png",
+        "period": "2027.01.11 ~ 01.18"
+      }
+    ],
+    "mslp": [
+      {
+        "error": "HTTP Error 404: Not Found"
+      },
+      {
+        "url": "https://charts.ecmwf.int/content/20261209235746-949b8d41fb9fa6fb075f9726e472380da1300fc1.png",
+        "period": "2026.12.14 ~ 12.21"
+      },
+      {
+        "url": "https://charts.ecmwf.int/content/20261209235753-28ce482ce96042fe4926ccc86797f6a3242f83d4.png",
+        "period": "2026.12.21 ~ 12.28"
+      },
+      {
+        "url": "https://charts.ecmwf.int/content/20261209235759-e0ba7f5014d2e70a48fcd6af97d8dc747a8c93ed.png",
+        "period": "2026.12.28 ~ 01.04"
+      },
+      {
+        "url": "https://charts.ecmwf.int/content/20261209235808-a9c3899963a715648e3a6c3475f714611f5b50a4.png",
+        "period": "2027.01.04 ~ 01.11"
+      },
+      {
+        "error": "HTTP Error 429: Too Many Requests"
+      }
+    ],
+    "uv": [
+      {
+        "error": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "error": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "error": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "error": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "error": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "error": "HTTP Error 429: Too Many Requests"
+      }
+    ]
+  },
+  "base": "2026-12-09",
+  "message": "자료 수집 19/30 · 주차 기준: 초기장 포함 월요일부터 (응답 기간 검증)"
+}
