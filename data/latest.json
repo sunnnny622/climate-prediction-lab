@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T23:02:20.881179+00:00",
+  "updated": "2026-12-10T23:56:21.336596+00:00",
   "items": {
     "2t": [
       {
@@ -106,22 +106,27 @@
         "error": "HTTP Error 404: Not Found"
       },
       {
-        "error": "Base time: Thu 10 Dec 2026 00 UTC Valid time: Mon 14 Dec 2026 00 UTC - Mon 21 Dec 2026 00 UTC (+264h) Area : Eastern Asia Parameters : 850 hPa"
+        "url": "https://charts.ecmwf.int/content/20261210230824-674f89b9627a5455167bfb206cea4f96cef02ac6.png",
+        "period": "2026.12.14 ~ 12.21"
       },
       {
-        "error": "Base time: Thu 10 Dec 2026 00 UTC Valid time: Mon 21 Dec 2026 00 UTC - Mon 28 Dec 2026 00 UTC (+432h) Area : Eastern Asia Parameters : 850 hPa"
+        "url": "https://charts.ecmwf.int/content/20261210230840-120b0b58b76e66f2b88cc8cb3d4ad30d76d6bfbb.png",
+        "period": "2026.12.21 ~ 12.28"
       },
       {
-        "error": "Base time: Thu 10 Dec 2026 00 UTC Valid time: Mon 28 Dec 2026 00 UTC - Mon 04 Jan 2027 00 UTC (+600h) Area : Eastern Asia Parameters : 850 hPa"
+        "url": "https://charts.ecmwf.int/content/20261210230858-6a83679cd98c228e4107832d34e698aec703c0bc.png",
+        "period": "2026.12.28 ~ 01.04"
       },
       {
-        "error": "Base time: Thu 10 Dec 2026 00 UTC Valid time: Mon 04 Jan 2027 00 UTC - Mon 11 Jan 2027 00 UTC (+768h) Area : Eastern Asia Parameters : 850 hPa"
+        "url": "https://charts.ecmwf.int/content/20261210230913-0b3bd55ea87bfffc8da702f963e0f6a97959be6b.png",
+        "period": "2027.01.04 ~ 01.11"
       },
       {
-        "error": "Base time: Thu 10 Dec 2026 00 UTC Valid time: Mon 11 Jan 2027 00 UTC - Mon 18 Jan 2027 00 UTC (+936h) Area : Eastern Asia Parameters : 850 hPa"
+        "url": "https://charts.ecmwf.int/content/20261210230929-c54b4bbd89a7a9f528963fe76f7ed9c86c067b70.png",
+        "period": "2027.01.11 ~ 01.18"
       }
     ]
   },
   "base": "2026-12-10",
-  "message": "자료 수집 20/30 · 주차 기준: 초기장 포함 월요일부터 (응답 기간 검증)"
+  "message": "자료 수집 25/30 · 주차 기준: 초기장 포함 월요일부터 (응답 기간 검증)"
 }
