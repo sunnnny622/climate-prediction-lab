@@ -1,28 +1,28 @@
 {
-  "updated": "2026-12-10T12:05:58.298518+00:00",
+  "updated": "2026-12-10T23:02:20.881179+00:00",
   "items": {
     "2t": [
       {
         "error": "HTTP Error 404: Not Found"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261209212004-57f9316d894918588f5a53c7c19ede5b1333fa1a.png",
+        "url": "https://charts.ecmwf.int/content/20261210212003-2379f352b10e2344d6384ee65bd4dd789defb413.png",
         "period": "2026.12.14 ~ 12.21"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261209212011-5b52f9f76d78c03204e509dfdae82ba461dd3ffd.png",
+        "url": "https://charts.ecmwf.int/content/20261210212011-94f847267b69030d4726caa2ca0f0ce0edee8bfc.png",
         "period": "2026.12.21 ~ 12.28"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261209212018-23d0dcff99b7c98ad726b3f5a6097b5948562dab.png",
+        "url": "https://charts.ecmwf.int/content/20261210212019-99e3b9edb2abfc7b133a861c0a53f4c51230cd67.png",
         "period": "2026.12.28 ~ 01.04"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261209212027-24a6eb8ad4f08dacf004f48ae37f918c3eca2a25.png",
+        "url": "https://charts.ecmwf.int/content/20261210212026-365f43e07154edbacb343fce18e4470cf821197f.png",
         "period": "2027.01.04 ~ 01.11"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261209212033-4453416f5b0a3c1a7cef2aa3e3953b92d50c4052.png",
+        "url": "https://charts.ecmwf.int/content/20261210212033-7d4567af45c573f42aa60915788ca300020c8234.png",
         "period": "2027.01.11 ~ 01.18"
       }
     ],
@@ -31,86 +31,97 @@
         "error": "HTTP Error 404: Not Found"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261209212242-1dcb0db5aac8798a5acf1f36467719cee1a24bf2.png",
+        "url": "https://charts.ecmwf.int/content/20261210212249-da67a8682d020790b01fc783fdeb569c2bd67c00.png",
         "period": "2026.12.14 ~ 12.21"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261209212248-8ce84ecf92a7aefbf01057eb0f26a078f9857fb1.png",
+        "url": "https://charts.ecmwf.int/content/20261210212300-ea469836b3ed12b6656a5ff2b5c746c1098f71be.png",
         "period": "2026.12.21 ~ 12.28"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261209212254-e8f64ced841b77c4f8022ff1b549f7d85334ed21.png",
+        "url": "https://charts.ecmwf.int/content/20261210212308-99fc23b9c6ec7b98073ecc509217fc5a10cf8998.png",
         "period": "2026.12.28 ~ 01.04"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261209212301-34ae80f1e28c93f2e9db5d8e988a127b61c4fbce.png",
+        "url": "https://charts.ecmwf.int/content/20261210212316-d8e2c220a20247859d1a80b0e83f49aa1b6741a9.png",
         "period": "2027.01.04 ~ 01.11"
       },
       {
-        "error": "HTTP Error 429: Too Many Requests"
+        "url": "https://charts.ecmwf.int/content/20261210212324-78b47a0c278d08d6b0c8a936414cbcb7741fb50a.png",
+        "period": "2027.01.11 ~ 01.18"
       }
     ],
     "z500": [
       {
-        "error": "HTTP Error 429: Too Many Requests"
+        "error": "HTTP Error 404: Not Found"
       },
       {
-        "error": "HTTP Error 429: Too Many Requests"
+        "url": "https://charts.ecmwf.int/content/20261210212541-be572375304a815d9f366486d62a5ee39c052a3a.png",
+        "period": "2026.12.14 ~ 12.21"
       },
       {
-        "error": "HTTP Error 429: Too Many Requests"
+        "url": "https://charts.ecmwf.int/content/20261210212548-c7b8d6971e47f746155237333e2304ce1fa845f9.png",
+        "period": "2026.12.21 ~ 12.28"
       },
       {
-        "error": "HTTP Error 429: Too Many Requests"
+        "url": "https://charts.ecmwf.int/content/20261210212555-a93ecca77efd1b958eacab56c9670bb072b89209.png",
+        "period": "2026.12.28 ~ 01.04"
       },
       {
-        "error": "HTTP Error 429: Too Many Requests"
+        "url": "https://charts.ecmwf.int/content/20261210212602-3ec7c71fd46e5caab954e3924c4d325512c2ddda.png",
+        "period": "2027.01.04 ~ 01.11"
       },
       {
-        "error": "HTTP Error 429: Too Many Requests"
+        "url": "https://charts.ecmwf.int/content/20261210212608-bdb60e23ea115140ac3d93a5389a8f6634f4842a.png",
+        "period": "2027.01.11 ~ 01.18"
       }
     ],
     "mslp": [
       {
-        "error": "HTTP Error 429: Too Many Requests"
+        "error": "HTTP Error 404: Not Found"
       },
       {
-        "error": "HTTP Error 429: Too Many Requests"
+        "url": "https://charts.ecmwf.int/content/20261210230657-6066a10c89fa3fdbf0a7248750dd98e4b4e37720.png",
+        "period": "2026.12.14 ~ 12.21"
       },
       {
-        "error": "HTTP Error 429: Too Many Requests"
+        "url": "https://charts.ecmwf.int/content/20261210230712-b5ea64c88b87e61cfb520cd0d4b49bbb6e923ebc.png",
+        "period": "2026.12.21 ~ 12.28"
       },
       {
-        "error": "HTTP Error 429: Too Many Requests"
+        "url": "https://charts.ecmwf.int/content/20261210230726-b92076b3a861f4c38d3af7be04dde916d6050d31.png",
+        "period": "2026.12.28 ~ 01.04"
       },
       {
-        "error": "HTTP Error 429: Too Many Requests"
+        "url": "https://charts.ecmwf.int/content/20261210230742-6e779bab5e05573a397cb88eec8eb8933a43188a.png",
+        "period": "2027.01.04 ~ 01.11"
       },
       {
-        "error": "HTTP Error 429: Too Many Requests"
+        "url": "https://charts.ecmwf.int/content/20261210230756-eadea4f7ef1fe1023e2b4d41e8ba52151289ee58.png",
+        "period": "2027.01.11 ~ 01.18"
       }
     ],
     "uv": [
       {
-        "error": "HTTP Error 429: Too Many Requests"
+        "error": "HTTP Error 404: Not Found"
       },
       {
-        "error": "HTTP Error 429: Too Many Requests"
+        "error": "Base time: Thu 10 Dec 2026 00 UTC Valid time: Mon 14 Dec 2026 00 UTC - Mon 21 Dec 2026 00 UTC (+264h) Area : Eastern Asia Parameters : 850 hPa"
       },
       {
-        "error": "HTTP Error 429: Too Many Requests"
+        "error": "Base time: Thu 10 Dec 2026 00 UTC Valid time: Mon 21 Dec 2026 00 UTC - Mon 28 Dec 2026 00 UTC (+432h) Area : Eastern Asia Parameters : 850 hPa"
       },
       {
-        "error": "HTTP Error 429: Too Many Requests"
+        "error": "Base time: Thu 10 Dec 2026 00 UTC Valid time: Mon 28 Dec 2026 00 UTC - Mon 04 Jan 2027 00 UTC (+600h) Area : Eastern Asia Parameters : 850 hPa"
       },
       {
-        "error": "HTTP Error 429: Too Many Requests"
+        "error": "Base time: Thu 10 Dec 2026 00 UTC Valid time: Mon 04 Jan 2027 00 UTC - Mon 11 Jan 2027 00 UTC (+768h) Area : Eastern Asia Parameters : 850 hPa"
       },
       {
-        "error": "HTTP Error 429: Too Many Requests"
+        "error": "Base time: Thu 10 Dec 2026 00 UTC Valid time: Mon 11 Jan 2027 00 UTC - Mon 18 Jan 2027 00 UTC (+936h) Area : Eastern Asia Parameters : 850 hPa"
       }
     ]
   },
-  "base": "2026-12-09",
-  "message": "자료 수집 9/30 · 주차 기준: 초기장 포함 월요일부터 (응답 기간 검증)"
+  "base": "2026-12-10",
+  "message": "자료 수집 20/30 · 주차 기준: 초기장 포함 월요일부터 (응답 기간 검증)"
 }
