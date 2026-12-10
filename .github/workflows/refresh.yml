@@ -22,8 +22,26 @@ jobs:
           python-version: '3.12'
       - run: python scripts/collect.py
       - run: |
+          python - <<'PY'
+          import json, pathlib, urllib.request, time
+          p=pathlib.Path('data/images')
+          p.mkdir(exist_ok=True)
+          for rows in json.loads(pathlib.Path('data/latest.json').read_text())['items'].values():
+              for a in rows:
+                  url=a.get('url','')
+                  if not url.startswith('https://charts.ecmwf.int/content/'): continue
+                  target=p/url.rsplit('/',1)[-1]
+                  if target.exists(): continue
+                  try:
+                      with urllib.request.urlopen(url,timeout=40) as response:
+                          data=response.read()
+                      if data.startswith(b'\x89PNG\r\n\x1a\n'): target.write_bytes(data)
+                  except Exception as e: print(url,e)
+                  time.sleep(2)
+          PY
+      - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/latest.json
+          git add data
           git diff --cached --quiet || git commit -m "Refresh ECMWF chart metadata"
           git push
