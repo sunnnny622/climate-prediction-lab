@@ -1,0 +1,46 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CPC Blocking 예측 · Climate Prediction Lab</title>
+<style>
+body{margin:0;background:#eef3f7;color:#173047;font:16px system-ui}header{background:#102539;padding:20px 4%}header a{color:#7dd3fc;text-decoration:none}main{max-width:1480px;margin:auto;padding:1.5%}h1{font-size:24px}button{cursor:pointer;float:right;border:1px solid #bdccdc;background:white;border-radius:7px;padding:10px;color:inherit}#maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}#maps a{background:white;color:inherit;text-align:center;padding:8px 2px;text-decoration:none;font-weight:600}img{display:block;width:100%;height:auto;margin-top:8px}p{font-size:14px;color:#49647a}a{color:#145985}@media(max-width:800px){#maps{grid-template-columns:1fr}main{padding:12px}h1{font-size:20px}}
+</style>
+<header><a href="./index.html">← Climate Prediction Lab</a></header>
+<main><button id="reload">새로고침</button><h1>CPC Blocking 예측</h1>
+<p>북반구 GFS 00 UTC · 초기장 날짜는 첫 그림의 GDAS ANALYSIS에서 확인하세요. 그림을 누르면 원본이 열립니다.</p>
+<p>두 번째와 세 번째 그림의 첫 날짜는 초기장 기준 각각 +5일, +10일입니다. 원본 날짜의 일치 여부는 자동 검증하지 않습니다.</p>
+<p id="status" role="status"></p><div id="maps"></div>
+<p>출처 NOAA Climate Prediction Center · <span id="links"></span></p></main>
+<script>
+const base='https://www.cpc.ncep.noaa.gov/products/precip/CWlink/blocking/real_time_nh/';
+const labels=['분석 및 1–4일','5–9일','10–14일'];
+const el=id=>document.getElementById(id);
+function link(url,label){
+ const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=label;return a;
+}
+labels.forEach((label,i)=>el('links').append(link(base+'mrf'+(i+1)+'.nh.shtml',label),' '));
+let run=0;
+async function refresh(){
+ const id=++run, t=Date.now();
+ el('status').textContent='CPC 원본을 불러오는 중입니다.';
+ try{
+ const panels=await Promise.all(labels.map(async(label,i)=>{
+ const url=base+'forecast_'+(i+1)+'_nh.gif';
+ const a=link(url,label), img=new Image();
+ img.alt='북반구 Blocking '+label; img.src=url+'?t='+t;
+ await img.decode();a.append(img);return a;
+ }));
+ if(id!==run)return;
+ el('maps').replaceChildren(...panels);
+ el('status').textContent='조회 시각 '+new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})+' KST';
+ }catch{
+ if(id===run)el('status').textContent='원본을 모두 받지 못했습니다. '+(el('maps').childElementCount?'이전 화면을 유지합니다. ':'')+'아래 CPC 링크에서 확인하세요.';
+ }
+}
+el('reload').onclick=refresh;
+refresh();
+setInterval(refresh,3600000);
+function schedule(){
+ const day=86400000;
+ setTimeout(()=>{refresh();schedule()},day-(Date.now()+7200000)%day);
+}
+schedule();
+</script></html>
