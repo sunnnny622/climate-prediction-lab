@@ -8,11 +8,12 @@ on:
       - '.github/workflows/comparison.yml'
       - 'requirements-comparison.txt'
   schedule:
+    # Monday-Friday 07:00 KST (Sunday-Thursday 22:00 UTC)
     - cron: '0 22 * * 0-4'
 permissions:
   contents: write
 concurrency:
-  group: ecmwf-refresh
+  group: cpc-ecmwf-comparison-refresh
   cancel-in-progress: false
 jobs:
   comparison:
