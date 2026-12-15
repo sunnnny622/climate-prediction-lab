@@ -38,7 +38,7 @@ def ec(key,base=None,end=None):
 def dates_in(text):
     # Accept explicit year-bearing dates only; never infer dates from filename.
     found=set()
-    patterns=[(r"\b\d{4}[-/]\d{1,2}[-/]\d{1,2}\b",["%Y-%m-%d","%Y/%m/%d"]),(r"\b\d{1,2}[- /][A-Za-z]{3,9}[- ,]+\d{4}\b",["%d %b %Y","%d %B %Y"]),(r"\b[A-Za-z]{3,9}[- ]\d{1,2},?[- ]+\d{4}\b",["%b %d %Y","%B %d %Y"]),(r"\b\d{8}\b",["%Y%m%d"])]
+    patterns=[(r"\b\d{1,2}[A-Za-z]{3}\d{4}\b",["%d%b%Y"]),(r"\b\d{4}[-/]\d{1,2}[-/]\d{1,2}\b",["%Y-%m-%d","%Y/%m/%d"]),(r"\b\d{1,2}[- /][A-Za-z]{3,9}[- ,]+\d{4}\b",["%d %b %Y","%d %B %Y"]),(r"\b[A-Za-z]{3,9}[- ]\d{1,2},?[- ]+\d{4}\b",["%b %d %Y","%B %d %Y"]),(r"\b\d{8}\b",["%Y%m%d"])]
     for pattern,formats in patterns:
         for m in re.findall(pattern,text):
             for fmt in formats:
@@ -53,9 +53,10 @@ def cpc_panel(im,base,start,end,index):
     y0,y1=(137,454) if index==0 else (591,910)
     top=0 if index==0 else 492
     band=im.crop((0,top,im.width,y0))
-    text=pytesseract.image_to_string(band.resize((band.width*3,band.height*3)),config="--psm 6")
+    texts=[pytesseract.image_to_string(band.resize((band.width*scale,band.height*scale)).convert("L"),config=f"--psm {mode}") for scale,mode in [(3,6),(4,6),(4,11),(2,6)]]
+    text="\n".join(texts)
     dates=dates_in(text)
-    if not {base,start,end}.issubset(dates):
+    if not any({base,start,end}.issubset(dates_in(t)) for t in texts):
         raise ValueError("CPC original date verification failed: "+repr(text))
     return im.crop((round(94+70/360*611),round(y0+25/180*(y1-y0)),round(94+170/360*611),round(y0+75/180*(y1-y0))))
 def collect(now):
