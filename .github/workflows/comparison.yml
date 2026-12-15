@@ -1,4 +1,4 @@
-name: Weekly ECMWF CPC comparison
+name: ECMWF CPC comparison
 on:
   workflow_dispatch:
   push:
@@ -8,7 +8,7 @@ on:
       - '.github/workflows/comparison.yml'
       - 'requirements-comparison.txt'
   schedule:
-    - cron: '0 22 * * 1'
+    - cron: '0 22 * * 0-4'
 permissions:
   contents: write
 concurrency:
