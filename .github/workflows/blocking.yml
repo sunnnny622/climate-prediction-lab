@@ -1,0 +1,38 @@
+name: Refresh CPC Blocking
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/collect_blocking.py'
+      - '.github/workflows/blocking.yml'
+  schedule:
+    - cron: '0 22 * * 0-4'
+permissions:
+  contents: write
+concurrency:
+  group: ecmwf-refresh
+  cancel-in-progress: false
+jobs:
+  blocking:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - id: collect
+        continue-on-error: true
+        run: python scripts/collect_blocking.py
+      - if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/blocking
+          git diff --cached --quiet || git commit -m "Refresh CPC blocking snapshot"
+          git pull --rebase
+          git push
+      - if: steps.collect.outcome != 'success'
+        run: exit 1
