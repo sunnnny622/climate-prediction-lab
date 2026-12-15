@@ -15,8 +15,10 @@ try:
         with urlopen(Request(base+f"forecast_{n}_nh.gif",headers={"User-Agent":"ClimatePredictionLab/1.0"}),timeout=60) as f:
             raw=f.read()
         im=Image.open(io.BytesIO(raw))
-        if im.format!="GIF": raise ValueError("Expected official GIF")
-        originals.append((raw,im.convert("RGB")))
+        if im.format not in ("GIF","PNG","JPEG","WEBP"): raise ValueError("Unexpected image format: "+str(im.format))
+        converted=io.BytesIO()
+        im.save(converted,format="GIF",save_all=True)
+        originals.append((converted.getvalue(),im.convert("RGB")))
     w=max(im.width for _,im in originals)
     h=max(im.height for _,im in originals)
     canvas=Image.new("RGB",(3*w+40,h+100),"white")
