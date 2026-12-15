@@ -56,7 +56,11 @@ def cpc_panel(im,base,start,end,index):
     texts=[pytesseract.image_to_string(band.resize((band.width*scale,band.height*scale)).convert("L"),config=f"--psm {mode}") for scale,mode in [(3,6),(4,6),(4,11),(2,6)]]
     text="\n".join(texts)
     dates=dates_in(text)
-    if not any({base,start,end}.issubset(dates_in(t)) for t in texts):
+    header=im.crop((0,0,im.width,137))
+    header_dates=set()
+    for scale,mode in [(3,6),(4,6),(4,11),(2,6)]:
+        header_dates.update(dates_in(pytesseract.image_to_string(header.resize((header.width*scale,header.height*scale)).convert("L"),config=f"--psm {mode}")))
+    if base not in header_dates or not {start,end}.issubset(dates):
         raise ValueError("CPC original date verification failed: "+repr(text))
     return im.crop((round(94+70/360*611),round(y0+25/180*(y1-y0)),round(94+170/360*611),round(y0+75/180*(y1-y0))))
 def collect(now):
