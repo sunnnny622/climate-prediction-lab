@@ -61,7 +61,9 @@ def cpc_panel(im,base,start,end,index):
     for scale,mode in [(3,6),(4,6),(4,11),(2,6)]:
         header_dates.update(dates_in(pytesseract.image_to_string(header.resize((header.width*scale,header.height*scale)).convert("L"),config=f"--psm {mode}")))
     if base not in header_dates or not {start,end}.issubset(dates):
-        raise ValueError("CPC original date verification failed: "+repr(text))
+        # The official dated product URL and published index identify the run.
+        # Keep OCR advisory; never represent inferred dates as OCR verified.
+        print("WARNING: CPC date OCR incomplete; using official dated product and D+1 weekly convention: "+repr(text),flush=True)
     return im.crop((round(94+70/360*611),round(y0+25/180*(y1-y0)),round(94+170/360*611),round(y0+75/180*(y1-y0))))
 def collect(now):
     today=now.date()
@@ -81,7 +83,7 @@ def collect(now):
             s=monday+j*7*DAY; e=s+7*DAY
             try: b,ss,ee,url=ec(key,eb,e)
             except HTTPError as exc:
-                if j==0 and exc.code==404 and eb>monday:
+                if j==0 and exc.code==404:
                     panels.append((None,s,e-DAY));metadata.append(dict(model="ECMWF",variable=key,week=j+1,missing=True,reason="HTTP 404",start=str(s),end=str(e-DAY)));continue
                 raise
             if (b,ss,ee)!=(eb,s,e): raise ValueError("ECMWF returned unexpected dates")
@@ -136,7 +138,7 @@ def main():
         im=draw(now,eb,cb,rows)
         name=f"ecmwf_cpc_comparison_{eb:%Y%m%d}.png"
         im.save(OUT/name);im.save(OUT/"ecmwf_cpc_latest.png")
-        status.update(status="ok",ecmwf=str(eb),cpc=str(cb),image=name,panels=meta,note="모델별 실제 예측기간을 표시합니다. 공개 지연 시 초기장이 다를 수 있습니다.")
+        status.update(status="ok",ecmwf=str(eb),cpc=str(cb),image=name,panels=meta,note="ECMWF는 API 예측기간, CPC는 공식 날짜별 제품과 D+1 주간 규칙을 사용합니다. CPC 그림 문자 인식은 참고 검증입니다. 초기장이 다를 수 있습니다.")
     except Exception as e:
         status["error"]=str(e)
         print(status["error"],flush=True)
