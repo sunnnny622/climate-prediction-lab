@@ -1,6 +1,12 @@
 name: Weekly ECMWF CPC comparison
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/build_comparison.py'
+      - '.github/workflows/comparison.yml'
+      - 'requirements-comparison.txt'
   schedule:
     - cron: '0 22 * * 1'
 permissions:
