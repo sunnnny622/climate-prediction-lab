@@ -2,13 +2,15 @@
 <title>CPC Blocking 예측 · Climate Prediction Lab</title>
 <style>
 body{margin:0;background:#eef3f7;color:#173047;font:16px system-ui}header{background:#102539;padding:20px 4%}header a{color:#7dd3fc;text-decoration:none}main{max-width:1480px;margin:auto;padding:1.5%}h1{font-size:24px}button{cursor:pointer;float:right;border:1px solid #bdccdc;background:white;border-radius:7px;padding:10px;color:inherit}#maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}#maps a{background:white;color:inherit;text-align:center;padding:8px 2px;text-decoration:none;font-weight:600}img{display:block;width:100%;height:auto;margin-top:8px}p{font-size:14px;color:#49647a}a{color:#145985}@media(max-width:800px){#maps{grid-template-columns:1fr}main{padding:12px}h1{font-size:20px}}
+
+#print-image{display:none}@page{size:A4 landscape;margin:5mm}@media print{header,main>*{display:none!important}body{background:white}main{padding:0;margin:0;max-width:none}main>#print-image{display:block!important;width:auto;height:auto;max-width:277mm;max-height:195mm;margin:0 auto;object-fit:contain}}
 </style>
 <style>.prediction-menu{margin-top:14px;color:#d0deea;font-size:14px}.prediction-menu summary{cursor:pointer;font-weight:700;color:white}.prediction-links{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0 0 14px}.prediction-links a{display:block;padding:8px 12px;border:1px solid #49647a;border-radius:6px;color:#d0deea;text-decoration:none}.prediction-links a[aria-current="page"]{background:#dbeafe;color:#102539;border-color:#dbeafe}.future-menu{margin-top:12px;color:#9fb9ce;font-size:13px}@media print{.prediction-menu{display:none}}</style><header><a href="./index.html">← Climate Prediction Lab</a><div class="prediction-menu"><details open><summary>Prediction · 기후예측</summary><div class="prediction-links"><a href="./index.html#prediction">ECMWF 주간 전망</a><a href="./comparison.html">CPC–ECMWF 비교 전망</a><a href="./blocking.html" aria-current="page">CPC Blocking 예측</a></div></details><div class="future-menu">Monitoring · Analysis · Verification</div></div></header>
-<main><button id="reload">새로고침</button><h1>CPC Blocking 예측</h1>
+<main><button id="reload">새로고침</button><button onclick="savePDF()">PDF 저장</button><button onclick="saveImage()">이미지 저장 (PNG)</button><h1>CPC Blocking 예측</h1>
 <p>북반구 GFS 00 UTC · 초기장 날짜는 첫 그림의 GDAS ANALYSIS에서 확인하세요. 그림을 누르면 원본이 열립니다.</p>
 <p>두 번째와 세 번째 그림의 첫 날짜는 초기장 기준 각각 +5일, +10일입니다. 원본 날짜의 일치 여부는 자동 검증하지 않습니다.</p>
-<p id="status" role="status"></p><div id="maps"></div>
-<p>출처 NOAA Climate Prediction Center · <span id="links"></span></p></main>
+<p>평일 오전 7시 KST · <a href="https://github.com/sunnnny622/climate-prediction-lab/actions/workflows/blocking.yml">수동 갱신 (관리자)</a></p><p id="status" role="status"></p><div id="maps"></div>
+<p>출처 NOAA Climate Prediction Center · <span id="links"></span></p><img id="print-image" alt="CPC Blocking 통합 그림"></main>
 <script>
 const base='https://www.cpc.ncep.noaa.gov/products/precip/CWlink/blocking/real_time_nh/';
 const labels=['분석 및 1–4일','5–9일','10–14일'];
@@ -17,30 +19,22 @@ function link(url,label){
  const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=label;return a;
 }
 labels.forEach((label,i)=>el('links').append(link(base+'mrf'+(i+1)+'.nh.shtml',label),' '));
-let run=0;
+let run=0, snapshot=null;
 async function refresh(){
- const id=++run, t=Date.now();
- el('status').textContent='CPC 원본을 불러오는 중입니다.';
+ const id=++run,t=Date.now();snapshot=null;el('maps').replaceChildren();el('status').textContent='수집 기록 확인 중';
  try{
+ const res=await fetch('data/blocking/status.json?t='+t,{cache:'no-store'});
+ if(!res.ok)throw Error('아직 갱신 기록 없음');
+ const d=await res.json();if(d.status!=='ok')throw Error(d.checked+' | '+d.error);
  const panels=await Promise.all(labels.map(async(label,i)=>{
- const url=base+'forecast_'+(i+1)+'_nh.gif';
- const a=link(url,label), img=new Image();
- img.alt='북반구 Blocking '+label; img.src=url+'?t='+t;
- await img.decode();a.append(img);return a;
+ const url=base+'forecast_'+(i+1)+'_nh.gif',a=link(url,label),img=new Image();
+ img.alt='북반구 Blocking '+label;img.src='data/blocking/'+d.originals[i];await img.decode();a.append(img);return a;
  }));
  if(id!==run)return;
- el('maps').replaceChildren(...panels);
- el('status').textContent='조회 시각 '+new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})+' KST';
- }catch{
- if(id===run)el('status').textContent='원본을 모두 받지 못했습니다. '+(el('maps').childElementCount?'이전 화면을 유지합니다. ':'')+'아래 CPC 링크에서 확인하세요.';
- }
+ el('maps').replaceChildren(...panels);snapshot=d;el('status').textContent='수집 시각 '+d.checked+' | 원본 날짜는 그림 참조';
+ }catch(e){if(id===run)el('status').textContent='갱신 실패: '+e.message}
 }
-el('reload').onclick=refresh;
-refresh();
-setInterval(refresh,3600000);
-function schedule(){
- const day=86400000;
- setTimeout(()=>{refresh();schedule()},day-(Date.now()+7200000)%day);
-}
-schedule();
+function saveImage(){if(!snapshot){alert('저장할 최신 수집 자료가 없습니다.');return}const a=document.createElement('a');a.href='data/blocking/'+snapshot.image;a.download='CPC_Blocking_'+snapshot.image;a.click()}
+async function savePDF(){if(!snapshot){alert('저장할 최신 수집 자료가 없습니다.');return}try{const im=el('print-image');im.src='data/blocking/'+snapshot.image;await im.decode();window.print()}catch(e){alert('이미지 로드 실패')}}
+el('reload').onclick=refresh;refresh();setInterval(refresh,3600000);
 </script></html>
