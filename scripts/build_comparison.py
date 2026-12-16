@@ -128,7 +128,14 @@ def draw(now,eb,cb,rows):
                 d.rectangle((x,y+33,x+526,y+296),fill="#f1f4f8");text(x+263,y+140,"제공되지 않음",27,center=True)
             else: im.paste(panel.resize((526,263),Image.Resampling.LANCZOS if model=="ECMWF" else Image.Resampling.NEAREST),(x,y+33))
         if legend is None: raise ValueError("Missing legend")
-        im.paste(legend.resize((1062,64),Image.Resampling.LANCZOS),(776,y+308))
+        # Trim blank horizontal margins before scaling to the exact span of panels 2–3.
+        rgb=legend.convert("RGB")
+        xs=[x for x in range(rgb.width) if any(min(rgb.getpixel((x,yy)))<225 for yy in range(rgb.height))]
+        if xs:
+            rgb=rgb.crop((min(xs),0,max(xs)+1,rgb.height))
+        left=240+536
+        right=240+2*536+526
+        im.paste(rgb.resize((right-left,64),Image.Resampling.LANCZOS),(left,y+308))
     return im
 def main():
     now=dt.datetime.now(ZoneInfo("Asia/Seoul"))
