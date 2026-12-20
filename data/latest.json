@@ -1,28 +1,28 @@
 {
-  "updated": "2026-12-17T22:23:29.186518+00:00",
+  "updated": "2026-12-20T22:31:56.061271+00:00",
   "items": {
     "2t": [
       {
         "error": "HTTP Error 404: Not Found"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261217212003-e96ec2a0ca9fe12f37b49d2ceb50a80c085b6763.png",
+        "url": "https://charts.ecmwf.int/content/20261220223211-f822ac0f8533523ccb6e1072a292217e179338a8.png",
         "period": "2026.12.21 ~ 12.28"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261217212012-ef70f35e78e59efe5ee0bd51a4ad79dd9a24a98d.png",
+        "url": "https://charts.ecmwf.int/content/20261220223251-1bf6e289c8cee9f09cec490ef4e99a22e74e83d5.png",
         "period": "2026.12.28 ~ 01.04"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261217212020-3f1f77db773c6b53eccd1d15e95925c43d5b24e6.png",
+        "url": "https://charts.ecmwf.int/content/20261220223307-307eeb6abfc2636a64c3dd8abc61b15f309c14e2.png",
         "period": "2027.01.04 ~ 01.11"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261217212027-15efd670232cb17f52b761717492cc44a9f8a591.png",
+        "url": "https://charts.ecmwf.int/content/20261220223322-4e583eeb9be09f4be5527415c5df167bb7841d52.png",
         "period": "2027.01.11 ~ 01.18"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261217212035-00751a422e66f6187da6a9266b252ed55eb5f590.png",
+        "url": "https://charts.ecmwf.int/content/20261220223337-276cacdf9e9bc65d3aa7177544cb23e719cdcff1.png",
         "period": "2027.01.18 ~ 01.25"
       }
     ],
@@ -31,23 +31,23 @@
         "error": "HTTP Error 404: Not Found"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261217212251-c868df2c1cd37fb685536f2bad915155f6e81aab.png",
+        "url": "https://charts.ecmwf.int/content/20261220223308-93a4d0f066793b15f91a44fda374dea7ac238459.png",
         "period": "2026.12.21 ~ 12.28"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261217212259-6635dac540f83a342bf4c292a1375dac72c64f87.png",
+        "url": "https://charts.ecmwf.int/content/20261220223418-87bc353c89feb3076e268f1560ab295a9d1e8cfb.png",
         "period": "2026.12.28 ~ 01.04"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261217212306-a84d36d5a2f8b90e36a4776fc7ad34d870a6374f.png",
+        "url": "https://charts.ecmwf.int/content/20261220223433-1178a3edcc2894111498f85f1597e87584d87bdf.png",
         "period": "2027.01.04 ~ 01.11"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261217212314-c856bc67e57d69327686c57e3ef09e035581a4c1.png",
+        "url": "https://charts.ecmwf.int/content/20261220223448-db406a507fe8cbf3c68ffe1165b4cf62a802a325.png",
         "period": "2027.01.11 ~ 01.18"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261217212321-4e73d043666d6cc9b61816309c82d85e80595c3c.png",
+        "url": "https://charts.ecmwf.int/content/20261220223504-045068037bf6e7d6ca9956143d5a8622b090aa2f.png",
         "period": "2027.01.18 ~ 01.25"
       }
     ],
@@ -56,23 +56,23 @@
         "error": "HTTP Error 404: Not Found"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261217212536-876dfc0b813cd13e6e597f86f994beb83c209678.png",
+        "url": "https://charts.ecmwf.int/content/20261220202640-5e563cb875bfdec1078e16a5f573071d7163a3ab.png",
         "period": "2026.12.21 ~ 12.28"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261217212543-63757d230da20aed989d49e1dd1b0796ed4eef87.png",
+        "url": "https://charts.ecmwf.int/content/20261220202643-40241a0dda4f6531c0b0f95664158c33649d181b.png",
         "period": "2026.12.28 ~ 01.04"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261217212549-518fd6988faa14279a4b6f427979cc811c1facb8.png",
+        "url": "https://charts.ecmwf.int/content/20261220202647-4319333f0ac678444260e803cec7083616db620a.png",
         "period": "2027.01.04 ~ 01.11"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261217212556-b8e38bfbc9053fc662696d04479e57144ef6ad81.png",
+        "url": "https://charts.ecmwf.int/content/20261220223611-126676f276ffc25d3f5d34c657a437c253f2adc2.png",
         "period": "2027.01.11 ~ 01.18"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261217212602-e42163e8e0cd1e3af35d6a662673650d7e715cc8.png",
+        "url": "https://charts.ecmwf.int/content/20261220223627-c39031e1ec75c05e562243799e6efacbec650dd4.png",
         "period": "2027.01.18 ~ 01.25"
       }
     ],
@@ -81,23 +81,23 @@
         "error": "HTTP Error 404: Not Found"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261217222802-7c36922545962b016b06d2cfb5fbbc0d33c76d25.png",
+        "url": "https://charts.ecmwf.int/content/20261220223655-5363b230025b5c693ba0db5bf487b633d833a3c3.png",
         "period": "2026.12.21 ~ 12.28"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261217222817-81f958cbfcdfb329976339fe05e3df266a974695.png",
+        "url": "https://charts.ecmwf.int/content/20261220223711-476371fa7d9b9a1d63b6ce5e0ff717e6059833e6.png",
         "period": "2026.12.28 ~ 01.04"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261217222834-eae78263f5d1cc66f1746c3e3f05ac0cd27d4647.png",
+        "url": "https://charts.ecmwf.int/content/20261220223725-04eb11a8f5d48a414c295b01f06d4dca98f4a883.png",
         "period": "2027.01.04 ~ 01.11"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261217222850-5cf10eb0c8a753a23aa64c70d0c520939ad60438.png",
+        "url": "https://charts.ecmwf.int/content/20261220223740-261a2bc6558e8032803ea0b356e44d1f044644d5.png",
         "period": "2027.01.11 ~ 01.18"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261217222905-f15c67ef333d51ca3797c501fc08bfeb7c9599bf.png",
+        "url": "https://charts.ecmwf.int/content/20261220223755-d6ddb9f02b286d662436c5ecdbef7624931723be.png",
         "period": "2027.01.18 ~ 01.25"
       }
     ],
@@ -106,27 +106,27 @@
         "error": "HTTP Error 404: Not Found"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261217222934-5b81dd7d37084fcfed754921aa5cc288b16e1702.png",
+        "url": "https://charts.ecmwf.int/content/20261220223827-eb0e0c06b56025539a2ff26805d10f601c77b7f7.png",
         "period": "2026.12.21 ~ 12.28"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261217222949-2edab3e93f8e2fa3e222ba66a191d89f0d9b6c09.png",
+        "url": "https://charts.ecmwf.int/content/20261220223843-9192efdf35afed75215924b3340485bc098febfc.png",
         "period": "2026.12.28 ~ 01.04"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261217223005-e3c868899b10220335f022c8903e7fa71ba92954.png",
+        "url": "https://charts.ecmwf.int/content/20261220223858-2bb2b1994ad5da67a4ef6b045b4e192e6e41c85f.png",
         "period": "2027.01.04 ~ 01.11"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261217223021-1b2d3be20d8558a50317e349dfe6fb1eca0cfda4.png",
+        "url": "https://charts.ecmwf.int/content/20261220223913-26f7ac87e1778057671ca5610676251a8d0481ee.png",
         "period": "2027.01.11 ~ 01.18"
       },
       {
-        "url": "https://charts.ecmwf.int/content/20261217223037-782e9cc6c90e84f825b23dca355aa803c4270596.png",
+        "url": "https://charts.ecmwf.int/content/20261220223928-12693c1bd4a8eb8476f12fe5b1a6a58fe77ec1a0.png",
         "period": "2027.01.18 ~ 01.25"
       }
     ]
   },
-  "base": "2026-12-17",
+  "base": "2026-12-20",
   "message": "자료 수집 25/30 · 주차 기준: 초기장 포함 월요일부터 (응답 기간 검증)"
 }
