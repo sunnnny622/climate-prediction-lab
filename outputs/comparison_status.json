@@ -1,139 +1,137 @@
 {
-  "checked": "2026-12-25T07:28:54.403172+09:00",
+  "checked": "2026-12-28T07:25:14.047011+09:00",
   "status": "ok",
-  "ecmwf": "2026-12-24",
-  "cpc": "2026-12-23",
-  "image": "ecmwf_cpc_comparison_20261224.png",
+  "ecmwf": "2026-12-27",
+  "cpc": "2026-12-26",
+  "image": "ecmwf_cpc_comparison_20261227.png",
   "panels": [
     {
       "model": "ECMWF",
       "variable": "2t",
       "week": 1,
-      "missing": true,
-      "reason": "HTTP 404",
-      "start": "2026-12-21",
-      "end": "2026-12-27"
-    },
-    {
-      "model": "ECMWF",
-      "variable": "2t",
-      "week": 2,
       "start": "2026-12-28",
       "end": "2027-01-03",
-      "url": "https://charts.ecmwf.int/content/20261224213256-2250acbb8cc152265b8db6c735fa3b7c420d1e4f.png"
+      "url": "https://charts.ecmwf.int/content/20261227213347-3db6721d165f1553e76748f894f9cf3a9b17287d.png"
     },
     {
       "model": "ECMWF",
       "variable": "2t",
-      "week": 3,
+      "week": 2,
       "start": "2027-01-04",
       "end": "2027-01-10",
-      "url": "https://charts.ecmwf.int/content/20261224213306-d770a2b358dcb3ad03200781661fd45dfed00a79.png"
+      "url": "https://charts.ecmwf.int/content/20261227213352-728a308532532fbac75a746f1b87df25fc16a3b5.png"
+    },
+    {
+      "model": "ECMWF",
+      "variable": "2t",
+      "week": 3,
+      "start": "2027-01-11",
+      "end": "2027-01-17",
+      "url": "https://charts.ecmwf.int/content/20261227213357-0944e36cf79556992eea0b22a827fa116618a44c.png"
     },
     {
       "model": "ECMWF",
       "variable": "2t",
       "week": 4,
-      "start": "2027-01-11",
-      "end": "2027-01-17",
-      "url": "https://charts.ecmwf.int/content/20261224222903-efac231abfe4656b8063509fd7d0076bdf76ffe6.png"
+      "start": "2027-01-18",
+      "end": "2027-01-24",
+      "url": "https://charts.ecmwf.int/content/20261227222540-40866cd4c946dbc14befcabe76dcf15fa6060307.png"
     },
     {
       "model": "CFSv2",
       "variable": "2t",
       "week": 1,
-      "start": "2026-12-24",
-      "end": "2026-12-30",
-      "url": "https://www.cpc.ncep.noaa.gov/products/CFSv2/weekly/images/wk1.wk2_20261223.Tsfc.png"
+      "start": "2026-12-27",
+      "end": "2027-01-02",
+      "url": "https://www.cpc.ncep.noaa.gov/products/CFSv2/weekly/images/wk1.wk2_20261226.Tsfc.png"
     },
     {
       "model": "CFSv2",
       "variable": "2t",
       "week": 2,
-      "start": "2026-12-31",
-      "end": "2027-01-06",
-      "url": "https://www.cpc.ncep.noaa.gov/products/CFSv2/weekly/images/wk1.wk2_20261223.Tsfc.png"
+      "start": "2027-01-03",
+      "end": "2027-01-09",
+      "url": "https://www.cpc.ncep.noaa.gov/products/CFSv2/weekly/images/wk1.wk2_20261226.Tsfc.png"
     },
     {
       "model": "CFSv2",
       "variable": "2t",
       "week": 3,
-      "start": "2027-01-07",
-      "end": "2027-01-13",
-      "url": "https://www.cpc.ncep.noaa.gov/products/CFSv2/weekly/images/wk3.wk4_20261223.Tsfc.png"
+      "start": "2027-01-10",
+      "end": "2027-01-16",
+      "url": "https://www.cpc.ncep.noaa.gov/products/CFSv2/weekly/images/wk3.wk4_20261226.Tsfc.png"
     },
     {
       "model": "CFSv2",
       "variable": "2t",
       "week": 4,
-      "start": "2027-01-14",
-      "end": "2027-01-20",
-      "url": "https://www.cpc.ncep.noaa.gov/products/CFSv2/weekly/images/wk3.wk4_20261223.Tsfc.png"
+      "start": "2027-01-17",
+      "end": "2027-01-23",
+      "url": "https://www.cpc.ncep.noaa.gov/products/CFSv2/weekly/images/wk3.wk4_20261226.Tsfc.png"
     },
     {
       "model": "ECMWF",
       "variable": "tp",
       "week": 1,
-      "missing": true,
-      "reason": "HTTP 404",
-      "start": "2026-12-21",
-      "end": "2026-12-27"
-    },
-    {
-      "model": "ECMWF",
-      "variable": "tp",
-      "week": 2,
       "start": "2026-12-28",
       "end": "2027-01-03",
-      "url": "https://charts.ecmwf.int/content/20261224222923-87e86815b77a1c2037a5ddf0e5f5bcd38f371c9c.png"
+      "url": "https://charts.ecmwf.int/content/20261227222541-b8e5b2b5b534d6af6915b34ca01b5d522f3216ab.png"
+    },
+    {
+      "model": "ECMWF",
+      "variable": "tp",
+      "week": 2,
+      "start": "2027-01-04",
+      "end": "2027-01-10",
+      "url": "https://charts.ecmwf.int/content/20261227222636-f2abe7f7947a3c28876114b5e5d507ba6c9f4949.png"
     },
     {
       "model": "ECMWF",
       "variable": "tp",
       "week": 3,
-      "start": "2027-01-04",
-      "end": "2027-01-10",
-      "url": "https://charts.ecmwf.int/content/20261224223017-229fa060ca99f6e1f1e1f58f25c814c0fdf29f2a.png"
+      "start": "2027-01-11",
+      "end": "2027-01-17",
+      "url": "https://charts.ecmwf.int/content/20261227222651-ee4f65f026641e274c9885334a56aac55443a318.png"
     },
     {
       "model": "ECMWF",
       "variable": "tp",
       "week": 4,
-      "start": "2027-01-11",
-      "end": "2027-01-17",
-      "url": "https://charts.ecmwf.int/content/20261224223032-38af644f9b66f10fd819edf255f5337b0530653c.png"
+      "start": "2027-01-18",
+      "end": "2027-01-24",
+      "url": "https://charts.ecmwf.int/content/20261227222706-05f07e11b1b769797578b53391dee61c374406ca.png"
     },
     {
       "model": "CFSv2",
       "variable": "tp",
       "week": 1,
-      "start": "2026-12-24",
-      "end": "2026-12-30",
-      "url": "https://www.cpc.ncep.noaa.gov/products/CFSv2/weekly/images/wk1.wk2_20261223.png"
+      "start": "2026-12-27",
+      "end": "2027-01-02",
+      "url": "https://www.cpc.ncep.noaa.gov/products/CFSv2/weekly/images/wk1.wk2_20261226.png"
     },
     {
       "model": "CFSv2",
       "variable": "tp",
       "week": 2,
-      "start": "2026-12-31",
-      "end": "2027-01-06",
-      "url": "https://www.cpc.ncep.noaa.gov/products/CFSv2/weekly/images/wk1.wk2_20261223.png"
+      "start": "2027-01-03",
+      "end": "2027-01-09",
+      "url": "https://www.cpc.ncep.noaa.gov/products/CFSv2/weekly/images/wk1.wk2_20261226.png"
     },
     {
       "model": "CFSv2",
       "variable": "tp",
       "week": 3,
-      "start": "2027-01-07",
-      "end": "2027-01-13",
-      "url": "https://www.cpc.ncep.noaa.gov/products/CFSv2/weekly/images/wk3.wk4_20261223.png"
+      "start": "2027-01-10",
+      "end": "2027-01-16",
+      "url": "https://www.cpc.ncep.noaa.gov/products/CFSv2/weekly/images/wk3.wk4_20261226.png"
     },
     {
       "model": "CFSv2",
       "variable": "tp",
       "week": 4,
-      "start": "2027-01-14",
-      "end": "2027-01-20",
-      "url": "https://www.cpc.ncep.noaa.gov/products/CFSv2/weekly/images/wk3.wk4_20261223.png"
+      "start": "2027-01-17",
+      "end": "2027-01-23",
+      "url": "https://www.cpc.ncep.noaa.gov/products/CFSv2/weekly/images/wk3.wk4_20261226.png"
     }
   ],
   "note": "ECMWF는 API 예측기간, CPC는 공식 날짜별 제품과 D+1 주간 규칙을 사용합니다. CPC 그림 문자 인식은 참고 검증입니다. 초기장이 다를 수 있습니다."
